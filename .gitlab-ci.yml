@@ -1,8 +1,8 @@
 docker-build-master:
-  image: python:latest
+  image: python:3.15.3-alpine3.25
   stage: build
   script:
-    - pip install twine
+    - pip install twine setuptools wheel
     - ./uploadPackages
   only:
     - packages
