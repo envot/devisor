@@ -17,7 +17,15 @@ if [ -z "$before_sha" ] || [ "$before_sha" = "$zero_sha" ]; then
     )
 else
     if ! git cat-file -e "${before_sha}^{commit}" 2>/dev/null; then
-        echo "Previous commit $before_sha is not available in the checkout." >&2
+        echo "Previous commit $before_sha is not available; fetching it."
+        if ! git fetch --no-tags --depth=1 origin "$before_sha"; then
+            echo "Could not fetch previous commit $before_sha." >&2
+            exit 1
+        fi
+    fi
+
+    if ! git cat-file -e "${before_sha}^{commit}" 2>/dev/null; then
+        echo "Previous commit $before_sha is still unavailable after fetching." >&2
         exit 1
     fi
 
