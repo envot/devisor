@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*- 
 
 # Python program to control, monitor and configure devices in an EoT: https://envot.io
 # Klemens Schueppert : schueppi@envot.io
@@ -36,7 +36,7 @@ scpiDict = {
         'settable' : False,
     },
     # somehow not working. Command not found
-    'gps:satellite:tracking:count' : {
+    'gps:satellite:tracking:count' : { 
         'valueInit' : 0.,
         'settable' : False,
     },
@@ -122,7 +122,22 @@ class DeviceClass(scpiPackage.DeviceClass):
             if dataFury[-6:] != 'scpi > ':
                 time.sleep(0.2)
                 dataFury += pB.dev.instr.read()
-            if pB.param in ['scpi/measure/current', 'scpi/measure/volt', 'scpi/measure/temperature', 'scpi/gps/reference/traim/rsvids','scpi/gps/reference/pulse','scpi/gps/reference/pulse/sawtooth','scpi/gps/reference/pulse/accuracy', 'scpi/gps/satellite/tracking/count', 'scpi/gps/satellite/visible/count', 'scpi/synchronisation/feestimate', 'scpi/synchronisation/tinterval', 'scpi/synchronisation/source/state', 'scpi/diagnostic/roscillator/efcontrol/relative', 'scpi/ptime/time', 'scpi/ptime/date', 'scpi/ptime/tzone']:
+            if pB.param in ['scpi/measure/current',
+                            'scpi/measure/volt',
+                            'scpi/measure/temperature',
+                            'scpi/gps/reference/traim/rsvids',
+                            'scpi/gps/reference/pulse',
+                            'scpi/gps/reference/pulse/sawtooth',
+                            'scpi/gps/reference/pulse/accuracy',
+                            'scpi/gps/satellite/tracking/count',
+                            'scpi/gps/satellite/visible/count',
+                            'scpi/synchronisation/feestimate',
+                            'scpi/synchronisation/tinterval',
+                            'scpi/synchronisation/source/state',
+                            'scpi/diagnostic/roscillator/efcontrol/relative',
+                            'scpi/ptime/time',
+                            'scpi/ptime/date',
+                            'scpi/ptime/tzone']:
                 pB.payload = dataFuryArr[1].replace('%','')
             elif pB.param == 'scpi/synchronisation/holdover/duration':
                 pB.payload = dataFuryArr[1].split(',')[0]
