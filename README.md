@@ -32,3 +32,25 @@ Start your local python instance:
 Start a docker container:
 
 > docker run --rm envot/devisor
+
+## MQTT integration test
+
+Run the integration test locally before committing (Docker is required):
+
+> ./tests/integration/run.sh
+
+The test starts a temporary Mosquitto broker and DeVisor container, starts the
+local `TestDevice` fixture through DeVisor's MQTT interface, and checks its
+state and sample output. GitLab CI runs the same script before building the
+release image.
+
+## GitLab CI pipeline check
+
+To validate `.gitlab-ci.yml` and simulate job selection before committing,
+install and authenticate the GitLab CLI (`glab`), then run:
+
+> ./tests/ci/test_pipeline.sh
+
+Pass a different existing GitLab branch or tag as the first argument when
+needed. This checks pipeline creation, but does not execute jobs or publish
+images.

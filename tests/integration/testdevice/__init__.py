@@ -1,0 +1,1 @@
+from .testdevice import DeviceClass
