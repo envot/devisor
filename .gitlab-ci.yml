@@ -1,11 +1,17 @@
 image: docker:latest
 
 stages:
+  - test
   - build
   - push
 
 services:
-  - docker:19.03.12-dind
+  - docker-dind:29.10.2-alpine3.24
+
+MQTT integration test:
+  stage: test
+  script:
+    - ./tests/integration/run.sh
 
 Build:
   stage: build

@@ -1,4 +1,4 @@
-FROM python:3.9.16-alpine3.17
+FROM python:3.15.3-alpine3.24
 
 MAINTAINER Klemens Schueppert "schueppi@envot.io"
 
