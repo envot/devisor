@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "device-kiutrattype"
-version = "0.1.1"
+version = "0.2.1"
 description = "A device to handle T-Type Cryostat from kiutra. api_client.py from kiutra is needed."
 requires-python = ">=2.7"
 license = "MIT"

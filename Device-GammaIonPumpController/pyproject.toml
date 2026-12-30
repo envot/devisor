@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "device-gammaipc"
-version = "0.1.2"
+version = "0.2.2"
 description = "A device to handle Gamma Vacuum Ion Pump Controller."
 requires-python = ">=2.7"
 license = "MIT"

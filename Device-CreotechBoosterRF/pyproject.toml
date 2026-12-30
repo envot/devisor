@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "device-creotechboosterrf"
-version = "0.1.8"
+version = "0.2.8"
 description = "A device to handle Creotech Booster RF Power Amplifier."
 requires-python = ">=2.7"
 license = "MIT"

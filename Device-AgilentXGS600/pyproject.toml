@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "device-agilentxgs600"
-version = "0.1.1"
+version = "0.2.1"
 description = "A device to handle Agilent XGS 600 gauge controller."
 requires-python = ">=2.7"
 license = "MIT"

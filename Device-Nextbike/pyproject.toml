@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "device-nextbike"
-version = "0.1.1"
+version = "0.2.1"
 description = "A device to collect station info from nextbike."
 requires-python = ">=3.5"
 license = "MIT"

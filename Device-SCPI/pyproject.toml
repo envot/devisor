@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "device-scpi"
-version = "0.1.5"
+version = "0.2.5"
 description = "A device to handle generic SCPI devices mostly used as a parent class for other SCPI devices."
 requires-python = ">=2.7"
 license = "MIT"

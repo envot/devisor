@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "device-rgamks113"
-version = "0.1.1"
+version = "0.2.1"
 description = "A device to handle Residual Gas Analyzer MKS113."
 requires-python = ">=2.7"
 license = "MIT"

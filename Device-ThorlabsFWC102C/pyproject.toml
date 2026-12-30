@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "device-thorlabsfwc102c"
-version = "0.1.0"
+version = "0.2.0"
 description = "A device to handle FilterWheel FWC102C from Thorlabs."
 requires-python = ">=2.7"
 license = "MIT"

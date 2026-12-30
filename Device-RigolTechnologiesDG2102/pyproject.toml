@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "device-rigoltechnologiesdg2102"
-version = "0.1.2"
+version = "0.2.2"
 description = "A device to handle a Rigol Technologies DG 2102 frequency generator."
 requires-python = ">=2.7"
 license = "MIT"

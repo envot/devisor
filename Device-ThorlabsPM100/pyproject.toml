@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "device-thorlabspm100"
-version = "0.1.0"
+version = "0.2.0"
 description = "A device to handle powermeter PM100(D) from Thorlabs and provide automated power measurements with multiple wavelengths."
 requires-python = ">=2.7"
 license = "MIT"

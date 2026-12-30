@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "device-bridge"
-version = "0.1.3"
+version = "0.2.3"
 description = "A device to handle Bridge device."
 requires-python = ">=2.7"
 license = "MIT"
