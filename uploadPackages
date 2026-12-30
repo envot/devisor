@@ -1,9 +1,46 @@
 #!/bin/sh
-for folder in */
+set -eu
+
+commit_sha=${CI_COMMIT_SHA:-HEAD}
+before_sha=${CI_COMMIT_BEFORE_SHA:-}
+zero_sha=0000000000000000000000000000000000000000
+
+if [ -z "$before_sha" ] || [ "$before_sha" = "$zero_sha" ]; then
+    echo "No previous commit available; selecting all packages."
+    package_dirs=$(
+        for folder in */
+        do
+            if [ -f "$folder/pyproject.toml" ]; then
+                printf '%s\n' "${folder%/}"
+            fi
+        done
+    )
+else
+    if ! git cat-file -e "${before_sha}^{commit}" 2>/dev/null; then
+        echo "Previous commit $before_sha is not available in the checkout." >&2
+        exit 1
+    fi
+
+    changed_paths=$(git diff --name-only "$before_sha" "$commit_sha" --)
+    package_dirs=$(printf '%s\n' "$changed_paths" | awk -F/ 'NF > 1 { print $1 }' | sort -u)
+fi
+
+if [ -z "$package_dirs" ]; then
+    echo "No package changes; skipping build and upload."
+    exit 0
+fi
+
+for folder in $package_dirs
 do
-cd ${folder}
-python3 setup.py check sdist bdist
-python3 setup.py sdist bdist_wheel
-python3 -m twine upload --repository-url https://gitlab.com/api/v4/projects/19185895/packages/pypi -u "$PYPI_USER" -p "$PYPI_PASSWORD" dist/*
-cd ..
+    if [ ! -f "$folder/pyproject.toml" ]; then
+        continue
+    fi
+
+    echo "Building and uploading $folder"
+    (
+        cd "$folder"
+        rm -rf dist
+        python3 -m build --sdist --wheel --no-isolation
+        python3 -m twine upload --repository-url https://gitlab.com/api/v4/projects/19185895/packages/pypi -u "$PYPI_USER" -p "$PYPI_PASSWORD" dist/*
+    )
 done

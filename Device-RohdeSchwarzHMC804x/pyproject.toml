@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "device-rohdeschwarzhmc804x"
+version = "0.1.0"
+description = "A device to handle one of the digital power supplies HMC-804x from Rohde & Schwarz."
+requires-python = ">=2.7"
+license = "MIT"
+authors = [{ name = "schueppi", email = "schueppi@schueppi.com" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+namespaces = false

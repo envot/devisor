@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "connection-tcpsocket"
+version = "0.2.4"
+description = "A class to providing a TCP socket connection."
+requires-python = ">=2.7"
+license = "MIT"
+authors = [{ name = "schueppi", email = "schueppi@schueppi.com" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+namespaces = false

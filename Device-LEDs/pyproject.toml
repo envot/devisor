@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "device-leds"
+version = "0.1.0"
+description = "A device handling multiple led connections."
+requires-python = ">=3.5"
+license = "MIT"
+authors = [{ name = "Klemens Schueppert", email = "schueppi@envot.io" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+namespaces = false

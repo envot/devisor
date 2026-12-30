@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "device-artiqkasli"
+version = "0.0.1"
+description = "A device to handle ARTIQ Kasli of Sinara hardware."
+requires-python = ">=2.7"
+license = "MIT"
+authors = [{ name = "schueppi", email = "schueppi@schueppi.com" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+namespaces = false
