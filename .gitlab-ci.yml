@@ -6,7 +6,7 @@ stages:
   - push
 
 services:
-  - docker-dind:29.10.2-alpine3.24
+  - docker:29.10.2-dind-alpine3.25
 
 MQTT integration test:
   stage: test
